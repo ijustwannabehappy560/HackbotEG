@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>توقعات الذكاء الاصطناعي – الإيداع</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { direction: rtl; }
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ff88;
+      color: #00ff88;
+      height: 250px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 50;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+    .hidden-screen { display: none; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <div id="loading" class="loading-screen">
+    <p>جارٍ التحميل... من فضلك انتظر بينما نقوم بإعداد تجربتك.</p>
+  </div>
+  <div id="mainContent" class="hidden-screen">
+    <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-green-400">توقعات الذكاء الاصطناعي 1xBet</h1>
+      <nav class="space-x-4">
+        <a href="#how" class="hover:text-green-400">كيف يعمل</a>
+        <a href="#games" class="hover:text-green-400">الألعاب</a>
+        <a href="#start" class="hover:text-green-400">ابدأ الآن</a>
+      </nav>
+    </header>
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">
+        اربح أموالًا حقيقية من خلال توقعات الذكاء الاصطناعي للألعاب 🎮
+      </h2>
+      <div class="mb-4 text-lg font-semibold text-yellow-300">
+        👋 مرحبًا بك في الخدمة الرسمية لـ<span class="text-green-400">HackBot</span>!
+      </div>
+      <p class="max-w-xl mb-8 text-gray-300">
+        انضم إلى آلاف المستخدمين الذين يربحون يوميًا من خلال نظام الذكاء الاصطناعي الذكي لألعاب Aviator وMines وPenalty. 🔥
+        دقة 98٪ وتوقعات في الوقت الحقيقي وسحب فوري للأرباح 💰
+      </p>
+      <input id="userId" type="text" placeholder="أدخل معرف حسابك في 1xBet" class="bg-gray-700 text-white p-3 rounded-md mb-4 text-center" />
+      <button id="connectButton" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-xl text-lg transition">اتصال بالحساب</button>
+
+      <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6">
+        <p>رقم الحساب: <span id="accountIdDisplay">1234567890</span> تم الاتصال بنجاح ✅</p>
+        <p>الحالة: نشط | دقة 100٪ | تحليل خوارزميات الذكاء الاصطناعي</p>
+        <button id="getSignalButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition mt-4">احصل على الإشارة</button>
+      </div>
+
+      <div id="errorBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mx-auto mt-6">
+        <h2 class="text-xl font-bold mb-2">⚠️ لم يتم العثور على إيداع</h2>
+        <p class="mb-4">يبدو أن رصيدك فارغ. من فضلك قم بإيداع <strong>320 ج.م أو أكثر</strong> لفتح الوصول إلى الإشارات والبدء في الربح.</p>
+        <a href="https://reffpa.com/L?tag=d_4890533m_97c__[]general[]_d173877_l230510_adaptive_banner&site=4890533&ad=97&r=registration" target="_blank" id="depositButton" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">
+          قم بالإيداع الآن في 1xBet
+        </a>
+        <div class="mt-6 bg-red-800 text-white p-4 rounded-lg font-bold text-center">
+          <div class="mb-1 text-lg">رمزك الترويجي: <span class="bg-black p-1 rounded text-green-400">SSD333</span></div>
+          <div>تأكد من التسجيل <span class="underline">فقط</span> بهذا الرمز للحصول على كل المزايا!</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">الفائزون اليوم (ج.م)</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto text-sm text-green-300">
+        <p>👤 المستخدم: 1218473422 – 5,350 ج.م</p>
+        <p>👤 المستخدم: 9912384741 – 4,880 ج.م</p>
+        <p>👤 المستخدم: 3099234822 – 4,120 ج.م</p>
+        <p>👤 المستخدم: 1187339121 – 3,600 ج.م</p>
+        <p>👤 المستخدم: 4412900113 – 2,950 ج.م</p>
+        <p>👤 المستخدم: 8283721091 – 2,720 ج.م</p>
+        <p>👤 المستخدم: 7751937742 – 2,100 ج.م</p>
+        <p>👤 المستخدم: 5554921811 – 1,980 ج.م</p>
+        <p>👤 المستخدم: 1983238742 – 1,650 ج.م</p>
+        <p>👤 المستخدم: 3377749301 – 1,420 ج.م</p>
+      </div>
+    </section>
+
+    <section id="games" class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">الألعاب المدعومة</h3>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🎮 Aviator</h4>
+          <p class="text-gray-300">توقع متى تسحب قبل أن تطير الطائرة. الذكاء الاصطناعي لدينا يحلل الاتجاهات في الوقت الحقيقي.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">💣 Mines</h4>
+          <p class="text-gray-300">تجنب القنابل واجمع أرباحك. نظامنا يحدد المسارات الآمنة لتحقيق أعلى الأرباح.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🥅 Penalty</h4>
+          <p class="text-gray-300">اعرف أين تسدد أو تتصدى. تغلب على الحارس بتوقعات دقيقة قائمة على البيانات.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="bg-gray-900 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">كيف يعمل</h3>
+      <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
+        <p>📡 الذكاء الاصطناعي لدينا يحلل البيانات الحية وسجل الألعاب على مدار الساعة.</p>
+        <p>💡 يحدد الأنماط التي تتيح أرباحًا ثابتة.</p>
+        <p>📲 ستحصل على إشارات دقيقة في الوقت الحقيقي مباشرة إلى جهازك.</p>
+      </div>
+    </section>
+
+    <section class="bg-black py-12 px-6 text-center">
+      <h3 class="text-xl font-bold text-green-400 mb-4">[ وحدة المراقبة – السجل المباشر ]</h3>
+      <div class="console-box max-w-3xl mx-auto text-left" id="console">
+        <p>[INFO] خدمة التوقعات نشطة ✅</p>
+      </div>
+    </section>
+
+    <footer class="text-center text-gray-500 text-sm py-6">
+      © 2025 توقعات الذكاء الاصطناعي. غير تابع لـ 1xBet. استخدمها بمسؤولية.
+    </footer>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("loading").classList.add("hidden-screen");
+      document.getElementById("mainContent").classList.remove("hidden-screen");
+    }, 3000);
+
+    document.getElementById("connectButton").addEventListener("click", () => {
+      const userId = document.getElementById("userId").value;
+      if (userId) {
+        document.getElementById("accountIdDisplay").innerText = userId;
+        document.getElementById("connectionSuccess").classList.remove("hidden");
+        document.getElementById("errorBox").classList.add("hidden");
+      }
+    });
+
+    document.getElementById("getSignalButton").addEventListener("click", () => {
+      document.getElementById("errorBox").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
